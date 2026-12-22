@@ -223,9 +223,9 @@ export default {
     try {
       if (p === '/') return html(portada(site, await archivo(env)));
       // las claves (2025/<uuid>.webp) no llevan nada que descodificar
-      if (p.startsWith('/media/') && (m === 'GET' || m === 'HEAD')) return media(p.slice(7), req, env);
+      if (p.startsWith('/media/') && (m === 'GET' || m === 'HEAD')) return await media(p.slice(7), req, env);
       if (p === '/api/archive' && m === 'GET') return Response.json(await archivo(env));
-      if (p === '/api/login' && m === 'POST') return login(req, env);
+      if (p === '/api/login' && m === 'POST') return await login(req, env);
       if (p === '/api/logout' && m === 'POST') return ir('/', { 'set-cookie': cookie('', 0) });
       if (p === '/admin' || p === '/superpepe' || p === '/superpepe/') return ir('/admin/');   // como lo escriba pepe
 
